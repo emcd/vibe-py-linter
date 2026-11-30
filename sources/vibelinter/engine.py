@@ -31,8 +31,16 @@ from .rules.base import BaseRule as _BaseRule
 
 
 def _create_empty_rule_parameters( ) -> __.immut.Dictionary[
-    str, __.immut.Dictionary[ str, __.typx.Any ] ]:
+    str, __.immut.Dictionary[ str, __.typx.Any ]
+]:
     ''' Creates empty rule parameters dictionary. '''
+    return __.immut.Dictionary( )
+
+
+def _create_empty_per_file_ignores( ) -> __.immut.Dictionary[
+    str, tuple[ str, ... ]
+]:
+    ''' Creates empty per-file ignores dictionary. '''
     return __.immut.Dictionary( )
 
 
@@ -60,7 +68,7 @@ class EngineConfiguration( __.immut.DataclassObject ):
         __.immut.Dictionary[ str, tuple[ str, ... ] ],
         __.ddoc.Doc(
             'Per-file rule exclusions.'
-        ) ] = __.dcls.field( default_factory = lambda: __.immut.Dictionary( ) )
+        ) ] = __.dcls.field( default_factory = _create_empty_per_file_ignores )
 
 
 class Report( __.immut.DataclassObject ):
@@ -154,7 +162,7 @@ class Engine:
         ''' Executes rules via single-pass CST traversal. '''
         for rule in rules:
             try: wrapper.visit( rule )
-            except Exception as exc:  # noqa: PERF203
+            except Exception as exc:
                 raise _exceptions.RuleExecuteFailure( rule.rule_id ) from exc
 
     def _collect_violations(

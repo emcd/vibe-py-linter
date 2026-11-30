@@ -21,13 +21,27 @@
 ''' Configuration file discovery and parsing. '''
 
 
-from tomli import loads as _toml_loads
+from tomllib import loads as _toml_loads
 
 from . import __
 from . import exceptions as _exceptions
 
 
 PathLike: __.typx.TypeAlias = str | __.pathlib.Path
+
+
+def _create_empty_rule_parameters( ) -> __.immut.Dictionary[
+    str, __.immut.Dictionary[ str, __.typx.Any ]
+]:
+    ''' Creates empty rule parameters dictionary. '''
+    return __.immut.Dictionary( )
+
+
+def _create_empty_per_file_ignores( ) -> __.immut.Dictionary[
+    str, tuple[ str, ... ]
+]:
+    ''' Creates empty per-file ignores dictionary. '''
+    return __.immut.Dictionary( )
 
 
 class ConfigurationInvalidity( _exceptions.Omnierror, ValueError ):
@@ -79,11 +93,11 @@ class Configuration( __.immut.DataclassObject ):
     rule_parameters: __.typx.Annotated[
         __.immut.Dictionary[ str, __.immut.Dictionary[ str, __.typx.Any ] ],
         __.ddoc.Doc( 'Per-rule configuration parameters.' )
-    ] = __.dcls.field( default_factory = lambda: __.immut.Dictionary( ) )
+    ] = __.dcls.field( default_factory = _create_empty_rule_parameters )
     per_file_ignores: __.typx.Annotated[
         __.immut.Dictionary[ str, tuple[ str, ... ] ],
         __.ddoc.Doc( 'Per-file rule exclusions.' )
-    ] = __.dcls.field( default_factory = lambda: __.immut.Dictionary( ) )
+    ] = __.dcls.field( default_factory = _create_empty_per_file_ignores )
 
 
 def discover_configuration(
