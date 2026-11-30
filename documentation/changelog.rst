@@ -23,6 +23,31 @@ Release Notes
 
 .. towncrier release notes start
 
+vibelinter 1.0a3 (2026-11-30)
+=============================
+
+Enhancements
+------------
+
+- CLI: Add ``describe rules`` and ``describe rule`` subcommands for inspecting
+  available lint rules.
+- Support for Python 3.15.
+
+
+Removals
+--------
+
+- Drop support for PyPy and Python 3.10 and 3.11. Minimum supported Python
+  version is now 3.12.
+
+
+Repairs
+-------
+
+- Fix VBL101 (Blank Line Elimination) handling of blank lines around decorated
+  nested definitions.
+
+
 vibelinter 1.0a2 (2025-12-06)
 =============================
 
